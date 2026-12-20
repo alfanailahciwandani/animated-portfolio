@@ -2,6 +2,7 @@ import { Hero } from './components/Hero'
 import { Services } from './components/Services'
 import { Projects } from './components/Projects'
 import { Process } from './components/Process'
+import { Contact } from './components/Contact'
 import { MotionConfig } from 'motion/react'
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
         <Services />
         <Projects />
         <Process />
+        <Contact />
       </main>
     </MotionConfig>
   )
