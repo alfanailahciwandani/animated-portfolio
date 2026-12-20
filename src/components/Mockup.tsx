@@ -6,9 +6,9 @@ export type MockupId = (typeof projects)[number]['id']
 function Screen({ id }: { id: MockupId }) {
   if (id === 'kopi')
     return (
-      <div className="flex h-full flex-col justify-between bg-[#2b1a12] p-5 text-[#f6e7d3]">
+      <div className="flex h-full flex-col justify-between bg-[#2b1a12] p-3 text-[#f6e7d3]">
         <span className="text-xs">Kopi Pagi</span>
-        <p className="font-display text-3xl font-bold leading-none">Seduh pagi, antar ke mejamu.</p>
+        <p className="font-display text-xl font-bold leading-none sm:text-3xl">Seduh pagi, antar ke mejamu.</p>
         <div className="grid grid-cols-3 gap-2 text-[11px] text-[#2b1a12]">
           {['Tubruk 12k', 'Susu 18k', 'Aren 20k'].map((item) => (
             <span key={item} className="rounded-md bg-[#f6e7d3] px-2 py-3">
