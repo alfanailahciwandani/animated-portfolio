@@ -8,7 +8,7 @@ afterEach(cleanup)
 describe('App', () => {
   it('menampilkan judul utama dan semua layanan', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('klien.')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Website yang hidup, cepat, dan mendatangkan klien. ')
     for (const service of services) {
       expect(screen.getByRole('heading', { name: service.title })).toBeTruthy()
     }

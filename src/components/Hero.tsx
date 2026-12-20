@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { Fragment } from 'react'
 import { profile } from '../content'
 
 const words = ['Website', 'yang', 'hidup,', 'cepat,', 'dan', 'mendatangkan', 'klien.']
@@ -24,15 +25,16 @@ export function Hero() {
         <p className="mb-4 font-medium text-mint">{profile.name} · Web Developer Freelance</p>
         <h1 className="text-5xl font-extrabold leading-tight sm:text-7xl">
           {words.map((word, i) => (
-            <motion.span
-              key={word}
-              className="mr-[0.25em] inline-block"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, type: 'spring', stiffness: 120 }}
-            >
-              {word}
-            </motion.span>
+            <Fragment key={word}>
+              <motion.span
+                className="inline-block"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1, type: 'spring', stiffness: 120 }}
+              >
+                {word}
+              </motion.span>{' '}
+            </Fragment>
           ))}
         </h1>
         <motion.div
