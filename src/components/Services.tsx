@@ -1,23 +1,15 @@
-import { motion } from 'motion/react'
 import { services } from '../content'
 import { Section } from './Section'
 
 export function Services() {
   return (
     <Section id="layanan" title="Layanan">
-      <ul className="grid gap-6 md:grid-cols-3">
-        {services.map((service, i) => (
-          <motion.li
-            key={service.title}
-            className="rounded-2xl border border-white/10 bg-panel p-6"
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0, transition: { delay: i * 0.12 } }}
-            whileHover={{ y: -8 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="mb-2 text-xl font-semibold text-amber">{service.title}</h3>
-            <p className="text-muted">{service.text}</p>
-          </motion.li>
+      <ul className="border-t border-ink/20">
+        {services.map((service) => (
+          <li key={service.title} className="grid gap-2 border-b border-ink/20 py-7 md:grid-cols-2 md:items-baseline">
+            <h3 className="text-2xl font-bold sm:text-3xl">{service.title}</h3>
+            <p className="max-w-md text-muted">{service.text}</p>
+          </li>
         ))}
       </ul>
     </Section>
