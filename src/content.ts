@@ -1,7 +1,7 @@
 // Ganti semua teks di file ini dengan data kamu sendiri.
 export const profile = {
-  name: 'Nama Kamu',
-  email: 'emailkamu@contoh.com',
+  name: 'Alfa Nailah Ciwandani',
+  email: 'alfanailahciwandani@gmail.com',
 }
 
 export const services = [
