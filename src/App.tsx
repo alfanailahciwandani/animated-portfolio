@@ -1,4 +1,5 @@
 import { MotionConfig } from 'motion/react'
+import { AppPrompt } from './components/AppPrompt'
 import { Contact } from './components/Contact'
 import { Hero } from './components/Hero'
 import { Process } from './components/Process'
@@ -17,6 +18,7 @@ export default function App() {
         <Process />
         <Contact />
       </main>
+      <AppPrompt />
     </MotionConfig>
   )
 }
