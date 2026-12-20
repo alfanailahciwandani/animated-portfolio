@@ -1,6 +1,12 @@
+import { Hero } from './components/Hero'
+import { MotionConfig } from 'motion/react'
 
 export default function App() {
   return (
-    <main />
+    <MotionConfig reducedMotion="user">
+      <main>
+        <Hero />
+      </main>
+    </MotionConfig>
   )
 }
