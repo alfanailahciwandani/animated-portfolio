@@ -8,7 +8,7 @@ import { MotionConfig } from 'motion/react'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <Services />
         <Projects />
