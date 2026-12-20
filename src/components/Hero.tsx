@@ -23,7 +23,7 @@ export function Hero() {
       ))}
       <div className="relative mx-auto w-full max-w-5xl">
         <p className="mb-4 font-medium text-mint">{profile.name} · Web Developer Freelance</p>
-        <h1 className="text-5xl font-extrabold leading-tight sm:text-7xl">
+        <h1 className="text-4xl font-extrabold leading-tight sm:text-7xl">
           {words.map((word, i) => (
             <Fragment key={word}>
               <motion.span
