@@ -2,6 +2,8 @@
 export const profile = {
   name: 'Alfa Nailah Ciwandani',
   email: 'alfanailahciwandani@gmail.com',
+  // Isi dengan format 628xxxxxxxxxx untuk memunculkan tombol WhatsApp.
+  whatsapp: '',
 }
 
 export const services = [
@@ -10,11 +12,12 @@ export const services = [
   { title: 'Aplikasi web', text: 'Dashboard dan sistem sederhana sesuai alur kerja timmu.' },
 ]
 
+// Desain konsep, bukan proyek klien. Ganti dengan karya asli kalau sudah ada.
 export const projects = [
-  { title: 'Contoh: Toko kopi', tag: 'Landing page', gradient: 'from-amber to-rose-500' },
-  { title: 'Contoh: Klinik gigi', tag: 'Website bisnis', gradient: 'from-mint to-sky-500' },
-  { title: 'Contoh: Kasir UMKM', tag: 'Aplikasi web', gradient: 'from-violet-500 to-mint' },
-]
+  { id: 'kopi', title: 'Toko kopi', tag: 'Landing page', text: 'Menu dan tombol pesan langsung terlihat di layar pertama.' },
+  { id: 'klinik', title: 'Klinik gigi', tag: 'Website bisnis', text: 'Jadwal dokter dan pendaftaran dalam satu halaman.' },
+  { id: 'kasir', title: 'Kasir UMKM', tag: 'Aplikasi web', text: 'Pesanan di kiri, total bayar di kanan, tanpa pindah layar.' },
+] as const
 
 export const steps = [
   { title: 'Ngobrol', text: 'Kita bahas tujuan, target pengunjung, dan anggaran.' },

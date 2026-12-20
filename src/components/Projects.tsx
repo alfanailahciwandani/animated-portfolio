@@ -1,23 +1,27 @@
-import { motion } from 'motion/react'
 import { projects } from '../content'
+import { Mockup } from './Mockup'
 import { Section } from './Section'
 
 export function Projects() {
   return (
-    <Section id="project" title="Project pilihan">
-      <ul className="grid gap-6 md:grid-cols-3">
+    <Section id="project" title="Contoh desain">
+      <p className="-mt-6 mb-10 max-w-lg text-muted">
+        Ini desain konsep untuk menunjukkan gaya kerjaku, bukan proyek klien.
+      </p>
+      <ul className="space-y-16">
         {projects.map((project, i) => (
-          <motion.li
-            key={project.title}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1, transition: { delay: i * 0.12 } }}
-            whileHover={{ rotate: -1.5, scale: 1.03 }}
-            viewport={{ once: true }}
-          >
-            <div className={`h-44 rounded-2xl bg-linear-to-br ${project.gradient}`} aria-hidden="true" />
-            <h3 className="mt-4 text-lg font-semibold">{project.title}</h3>
-            <p className="text-sm text-muted">{project.tag}</p>
-          </motion.li>
+          <li key={project.id} className="group grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <div
+              className={`transition-transform duration-500 ease-out group-hover:-translate-y-2 ${i % 2 ? 'md:order-2' : ''}`}
+            >
+              <Mockup id={project.id} />
+            </div>
+            <div>
+              <h3 className="text-3xl font-bold">{project.title}</h3>
+              <p className="mt-1 text-sm font-semibold text-green">{project.tag} · konsep</p>
+              <p className="mt-3 max-w-sm text-muted">{project.text}</p>
+            </div>
+          </li>
         ))}
       </ul>
     </Section>
