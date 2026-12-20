@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import App from './App'
+import { Contact } from './components/Contact'
 import { profile, services } from './content'
 
 afterEach(cleanup)
@@ -24,5 +25,14 @@ describe('App', () => {
     render(<App />)
     const link = screen.getByRole('link', { name: 'Kirim email' })
     expect(link.getAttribute('href')).toBe(`mailto:${profile.email}`)
+  })
+
+  it('hanya menampilkan tombol WhatsApp kalau nomornya diisi', () => {
+    render(<Contact whatsapp="" />)
+    expect(screen.queryByRole('link', { name: 'Chat WhatsApp' })).toBeNull()
+    cleanup()
+    render(<Contact whatsapp="6280000000000" />)
+    const link = screen.getByRole('link', { name: 'Chat WhatsApp' })
+    expect(link.getAttribute('href')).toBe('https://wa.me/6280000000000')
   })
 })
