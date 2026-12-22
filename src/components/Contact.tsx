@@ -1,7 +1,11 @@
 import { useState, type CSSProperties } from 'react'
-import { profile, projects } from '../content'
+import { profile, ui } from '../content'
+import { useLang } from '../lib/lang'
 
-export function Contact({ whatsapp = profile.whatsapp, theme = projects[0] }: { whatsapp?: string; theme?: { stage: string; accent: string } }) {
+const mono = { stage: '#000', accent: '#fff' }
+
+export function Contact({ whatsapp = profile.whatsapp, theme = mono }: { whatsapp?: string; theme?: { stage: string; accent: string } }) {
+  const { t } = useLang()
   const [copied, setCopied] = useState(false)
 
   async function copy() {
@@ -17,26 +21,26 @@ export function Contact({ whatsapp = profile.whatsapp, theme = projects[0] }: { 
   return (
     <footer id="kontak" className="stage relative" style={{ '--stage': theme.stage, '--accent': theme.accent } as CSSProperties}>
       <div className="mx-auto max-w-[88rem] px-5 pb-8 pt-20 sm:px-10 lg:pt-32">
-        <h2 className="poster text-[clamp(3.2rem,10vw,9rem)]">Ceritakan websitemu</h2>
+        <h2 className="poster text-[clamp(3.2rem,10vw,9rem)]">{t(ui.contactTitle)}</h2>
         <p className="mt-6 max-w-md text-lg text-white/85">
-          Kirim gambaran usahamu dan contoh website yang kamu suka. Konsultasi awal gratis, tanpa kewajiban lanjut.
+          {t(ui.contactText)}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           {whatsapp && (
             <a className="button button-accent" href={`https://wa.me/${whatsapp}`}>
-              Chat WhatsApp
+              {t(ui.whatsapp)}
             </a>
           )}
           <a className={`button ${whatsapp ? 'button-line' : 'button-accent'}`} href={`mailto:${profile.email}`}>
-            Kirim email
+            {t(ui.email)}
           </a>
           <button type="button" className="button button-line" onClick={copy}>
-            <span aria-live="polite">{copied ? 'Alamat tersalin' : 'Salin alamat email'}</span>
+            <span aria-live="polite">{t(copied ? ui.copied : ui.copy)}</span>
           </button>
         </div>
         <p className="mt-6 select-all break-all text-white/85">{profile.email}</p>
         <p className="mt-20 text-sm text-white/70">
-          © {new Date().getFullYear()} {profile.name}. Website di halaman karya adalah proyek konsep dengan perusahaan dan data fiktif.
+          © {new Date().getFullYear()} {profile.name}. {t(ui.concept)}
         </p>
       </div>
     </footer>

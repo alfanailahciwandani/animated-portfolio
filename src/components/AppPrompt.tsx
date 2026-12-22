@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { profile } from '../content'
+import { profile, ui } from '../content'
+import { useLang } from '../lib/lang'
 
 type View = 'install' | 'steps' | 'notify' | 'done' | 'denied' | null
 type InstallEvent = Event & { prompt?: () => Promise<unknown> }
@@ -42,6 +43,7 @@ function Step({ number, children }: { number: number; children: ReactNode }) {
 }
 
 export function AppPrompt() {
+  const { lang, t } = useLang()
   const [view, setView] = useState<View>(null)
   const installEvent = useRef<InstallEvent | null>(null)
 
@@ -90,8 +92,8 @@ export function AppPrompt() {
       if ((await Notification.requestPermission()) !== 'granted') return setView('denied')
       await navigator.serviceWorker.register('/sw.js')
       const registration = await navigator.serviceWorker.ready
-      await registration.showNotification('Notifications enabled', {
-        body: `Updates from ${profile.name} will look like this.`,
+      await registration.showNotification(t(ui.doneTitle), {
+        body: `${profile.shortName}: ${t(ui.sample)}`,
         icon: '/icon-192.png',
       })
       setView('done')
@@ -107,8 +109,7 @@ export function AppPrompt() {
       {view && (
         <motion.aside
           key={view}
-          lang="en"
-          aria-label="Install and notifications"
+          aria-label={t(ui.promptLabel)}
           className={`water fixed inset-x-3 z-50 mx-auto max-w-md rounded-[2rem] p-5 ${sheet || view === 'notify' ? 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]' : 'top-[max(0.75rem,env(safe-area-inset-top))]'}`}
           initial={{ opacity: 0, scale: 0.85, y: sheet ? 60 : -40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -119,22 +120,22 @@ export function AppPrompt() {
             {view !== 'steps' && <img src="/icon-192.png" alt="" className="size-12 rounded-2xl" />}
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg font-bold leading-tight">
-                {view === 'install' && 'Install the app'}
-                {view === 'steps' && 'Install the app'}
-                {view === 'notify' && 'Get notifications'}
-                {view === 'done' && 'Notifications enabled'}
-                {view === 'denied' && 'Notifications are off'}
+                {view === 'install' && t(ui.installTitle)}
+                {view === 'steps' && t(ui.installTitle)}
+                {view === 'notify' && t(ui.notifyTitle)}
+                {view === 'done' && t(ui.doneTitle)}
+                {view === 'denied' && t(ui.deniedTitle)}
               </p>
               <p className="mt-1 text-sm text-muted">
-                {view === 'install' && 'Get quick access from your Home Screen.'}
-                {view === 'notify' && 'Turn them on for the latest news and updates.'}
-                {view === 'done' && 'Way to go! This device can now show notifications.'}
-                {view === 'denied' && 'You can allow them in your device settings.'}
+                {view === 'install' && t(ui.installText)}
+                {view === 'notify' && t(ui.notifyText)}
+                {view === 'done' && t(ui.doneText)}
+                {view === 'denied' && t(ui.deniedText)}
               </p>
             </div>
             <button
               type="button"
-              aria-label="Close"
+              aria-label={t(ui.close)}
               onClick={close}
               className="grid size-9 shrink-0 place-items-center rounded-full bg-white/60 hover:bg-white"
             >
@@ -155,26 +156,26 @@ export function AppPrompt() {
               </div>
               <ol className="mt-4 space-y-3">
                 <Step number={1}>
-                  Press <Key icon="M5 7h14M5 12h14M5 17h9" /> to open the browser menu
+                  {lang === 'id' ? 'Tekan' : 'Press'} <Key icon="M5 7h14M5 12h14M5 17h9" /> {lang === 'id' ? 'untuk membuka menu browser' : 'to open the browser menu'}
                 </Step>
                 <Step number={2}>
-                  Tap <Key icon="M12 15V4M8 8l4-4 4 4M7 11H5v9h14v-9h-2">Share</Key> and then{' '}
-                  <Key icon="M6 9l6 6 6-6">View more</Key>
+                  {lang === 'id' ? 'Ketuk' : 'Tap'} <Key icon="M12 15V4M8 8l4-4 4 4M7 11H5v9h14v-9h-2">{lang === 'id' ? 'Bagikan' : 'Share'}</Key> {lang === 'id' ? 'lalu' : 'and then'}{' '}
+                  <Key icon="M6 9l6 6 6-6">{lang === 'id' ? 'Lihat Lainnya' : 'View more'}</Key>
                 </Step>
                 <Step number={3}>
-                  Select <Key icon="M4 4h16v16H4zM12 8v8M8 12h8">Add to Home Screen</Key>
+                  {lang === 'id' ? 'Pilih' : 'Select'} <Key icon="M4 4h16v16H4zM12 8v8M8 12h8">{lang === 'id' ? 'Tambah ke Layar Utama' : 'Add to Home Screen'}</Key>
                 </Step>
               </ol>
             </>
           )}
           {view === 'install' && (
             <button type="button" onClick={install} className={`${primary} mt-4 w-full`}>
-              Install
+              {t(ui.install)}
             </button>
           )}
           {view === 'notify' && (
             <button type="button" onClick={enable} className={`${primary} mt-4 w-full`}>
-              Get notifications
+              {t(ui.notifyTitle)}
             </button>
           )}
         </motion.aside>

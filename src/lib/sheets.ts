@@ -28,10 +28,11 @@ void main() {
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv; in float along; in float light;
-uniform sampler2D page; uniform float focus, reveal; uniform vec3 stage;
+uniform sampler2D page; uniform float focus, reveal, tint; uniform vec3 stage;
 out vec4 color;
 void main() {
   vec3 c = texture(page, uv).rgb * light;
+  c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, tint);
   c = mix(mix(stage, c, .42), c, focus);
   float a = smoothstep(0., .16, along) * (1. - smoothstep(.8, 1., along));
   a *= 1. - smoothstep(reveal - .12, reveal, along);
@@ -81,6 +82,8 @@ function camera(aspect: number) {
 
 export type Sheets = {
   setActive(index: number): void
+  /** Lembaran yang tampil berwarna, atau -1 kalau semuanya hitam putih. */
+  setColored(index: number): void
   setPlaying(playing: boolean): void
   pick(x: number, y: number): number
   destroy(): void
@@ -101,7 +104,7 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
   const uniform = (name: string) => gl.getUniformLocation(program, name)
-  const u = Object.fromEntries(['view', 'shift', 'lift', 'time', 'slide', 'calm', 'focus', 'reveal', 'stage'].map((n) => [n, uniform(n)]))
+  const u = Object.fromEntries(['view', 'shift', 'lift', 'time', 'slide', 'calm', 'focus', 'reveal', 'stage', 'tint'].map((n) => [n, uniform(n)]))
 
   const data: number[] = []
   for (let i = 0; i <= SEGMENTS; i++) {
@@ -128,11 +131,13 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
     shift: (i - (items.length - 1) / 2) * (WIDTH + GAP),
     focus: i === 0 ? 1 : 0,
     reveal: 0,
+    tint: 0,
     slide: i * 1.7,
     speed: 0.42 + i * 0.09,
   }))
 
   let active = 0
+  let colored = -1
   let playing = true
   let visible = true
   let gone = false
@@ -166,14 +171,17 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
       if (!sheet.texture) return
       const goal = i === active ? 1 : 0
       sheet.focus += (goal - sheet.focus) * ease
+      const tint = i === colored ? 1 : 0
+      sheet.tint += (tint - sheet.tint) * ease
       sheet.reveal = calm ? 1.2 : Math.min(1.2, sheet.reveal + dt * 0.95)
-      if (Math.abs(goal - sheet.focus) > 0.002 || sheet.reveal < 1.2) settling = true
+      if (Math.abs(goal - sheet.focus) > 0.002 || Math.abs(tint - sheet.tint) > 0.002 || sheet.reveal < 1.2) settling = true
       if (!calm) sheet.slide += (playing ? dt * sheet.speed : 0) + moved * 0.003
       gl!.bindTexture(gl!.TEXTURE_2D, sheet.texture)
       gl!.uniform1f(u.shift, sheet.shift)
       gl!.uniform1f(u.slide, sheet.slide)
       gl!.uniform1f(u.lift, sheet.focus * 0.32)
       gl!.uniform1f(u.focus, sheet.focus)
+      gl!.uniform1f(u.tint, sheet.tint)
       gl!.uniform1f(u.reveal, sheet.reveal)
       gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, (SEGMENTS + 1) * 2)
     })
@@ -232,6 +240,10 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
   return {
     setActive(index) {
       active = index
+      request()
+    },
+    setColored(index) {
+      colored = index
       request()
     },
     setPlaying(next) {

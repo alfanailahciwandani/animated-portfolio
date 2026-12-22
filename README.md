@@ -16,7 +16,7 @@ Vite, React, TypeScript, Tailwind, dan Motion.
 
 ## Ubah isi
 
-Semua teks, email, nomor WhatsApp, dan daftar karya ada di `src/content.ts`.
+Semua teks, email, nomor WhatsApp, dan daftar karya ada di `src/content.ts`, masing-masing dalam bahasa Inggris (`en`) dan Indonesia (`id`). Bahasa awal mengikuti browser pengunjung, dan bisa dipaksa lewat alamat, misalnya `/?lang=en`.
 
 Untuk menambah karya, tambah satu objek di `projects`, lalu simpan gambarnya di `public/karya/`:
 

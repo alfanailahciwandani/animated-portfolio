@@ -2,11 +2,11 @@
 @import '@fontsource-variable/mona-sans/wdth.css';
 
 @theme {
-  --color-paper: #f5f6fa;
-  --color-ink: #17171f;
-  --color-muted: #565766;
-  --color-green: #3a1140;
-  --color-lime: #ffb71f;
+  --color-paper: #f6f6f6;
+  --color-ink: #141414;
+  --color-muted: #575757;
+  --color-green: #141414;
+  --color-lime: #d9d9d9;
   --font-display: 'Mona Sans Variable', system-ui, sans-serif;
   --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
 }
@@ -59,7 +59,7 @@ main:focus {
   color: var(--color-ink);
 }
 .button-accent:hover {
-  background: #fff;
+  background: color-mix(in srgb, var(--accent), #000 18%);
 }
 
 .button-line {

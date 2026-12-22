@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { AppPrompt } from './components/AppPrompt'
 import { Header } from './components/Header'
 import { projects } from './content'
+import { LangProvider } from './lib/lang'
 import { usePath } from './lib/router'
 import { Home } from './pages/Home'
 import { Missing } from './pages/Missing'
@@ -17,10 +18,12 @@ function Page({ path }: { path: string }) {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Header />
-      <Page path={usePath()} />
-      <AppPrompt />
-    </MotionConfig>
+    <LangProvider>
+      <MotionConfig reducedMotion="user">
+        <Header />
+        <Page path={usePath()} />
+        <AppPrompt />
+      </MotionConfig>
+    </LangProvider>
   )
 }
