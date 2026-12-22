@@ -1,23 +1,25 @@
 import { MotionConfig } from 'motion/react'
 import { AppPrompt } from './components/AppPrompt'
-import { Contact } from './components/Contact'
-import { Hero } from './components/Hero'
-import { Process } from './components/Process'
-import { Projects } from './components/Projects'
-import { Services } from './components/Services'
-import { Statement } from './components/Statement'
+import { Header } from './components/Header'
+import { projects } from './content'
+import { usePath } from './lib/router'
+import { Home } from './pages/Home'
+import { Missing } from './pages/Missing'
+import { Work } from './pages/Work'
+import { Works } from './pages/Works'
+
+function Page({ path }: { path: string }) {
+  if (path === '/') return <Home />
+  if (path === '/karya') return <Works />
+  const project = projects.find((p) => path === `/karya/${p.id}`)
+  return project ? <Work project={project} /> : <Missing />
+}
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="overflow-x-clip">
-        <Hero />
-        <Statement />
-        <Projects />
-        <Services />
-        <Process />
-        <Contact />
-      </main>
+      <Header />
+      <Page path={usePath()} />
       <AppPrompt />
     </MotionConfig>
   )

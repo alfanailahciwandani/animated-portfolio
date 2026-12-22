@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useReducedMotion } from 'motion/react'
+import { projects } from '../content'
+import { Link, navigate } from '../lib/router'
+import { createSheets, type Sheets } from '../lib/sheets'
+
+const TURN = 5500
+
+export function Hero() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const sheets = useRef<Sheets | null>(null)
+  const calm = useReducedMotion() === true
+  const [active, setActive] = useState(0)
+  const [held, setHeld] = useState(false)
+  const [playing, setPlaying] = useState(true)
+  const [flat, setFlat] = useState(false)
+  const project = projects[active]
+
+  useEffect(() => {
+    const items = projects.map((p) => ({ image: `/karya/${p.id}-lembar.webp`, stage: p.stage }))
+    const made = createSheets(canvas.current!, items, calm)
+    sheets.current = made
+    setFlat(!made)
+    return () => made?.destroy()
+  }, [calm])
+
+  useEffect(() => sheets.current?.setActive(active), [active, calm])
+  useEffect(() => sheets.current?.setPlaying(playing), [playing, calm])
+
+  useEffect(() => {
+    if (calm || held || !playing) return
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % projects.length), TURN)
+    return () => window.clearTimeout(timer)
+  }, [active, calm, held, playing])
+
+  function hit(event: PointerEvent | React.MouseEvent) {
+    const box = canvas.current!.getBoundingClientRect()
+    return sheets.current?.pick((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height) ?? -1
+  }
+
+  function move(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return
+    const index = hit(event)
+    canvas.current!.style.cursor = index < 0 ? '' : 'pointer'
+    setHeld(index >= 0)
+    if (index >= 0) setActive(index)
+  }
+
+  return (
+    <section
+      className="stage relative isolate flex min-h-[44rem] flex-col overflow-hidden h-svh lg:min-h-[40rem]"
+      style={{ '--stage': project.stage, '--accent': project.accent } as CSSProperties}
+    >
+      {flat ? (
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[45%] flex justify-end gap-4 overflow-hidden px-5 lg:left-1/2 lg:top-0">
+          {projects.map((p) => (
+            <img key={p.id} src={`/karya/${p.id}-lembar.webp`} alt="" className="w-1/3 self-start" />
+          ))}
+        </div>
+      ) : (
+        <canvas
+          ref={canvas}
+          aria-hidden="true"
+          className="sheets absolute inset-x-0 bottom-0 top-[38%] -z-10 h-[62%] w-full lg:top-0 lg:h-full"
+          onPointerMove={move}
+          onPointerLeave={() => setHeld(false)}
+          onClick={(event) => {
+            const index = hit(event)
+            if (index >= 0) navigate(`/karya/${projects[index].id}`)
+          }}
+        />
+      )}
+
+      <div className="pointer-events-none mx-auto flex w-full max-w-[88rem] flex-1 flex-col px-5 pb-6 pt-24 sm:px-10 sm:pb-10 lg:justify-end lg:pt-28">
+        <div className="lg:max-w-[34rem]">
+          <h1 className="poster text-[clamp(2.7rem,min(11.5vw,10svh),5.6rem)] lg:text-[min(4.95vw,5.25rem,12svh)]">
+            <span className="block">Aku Alfa.</span> <span className="block">Aku bikin website.</span>
+          </h1>
+          <p className="mt-4 max-w-[26rem] text-lg leading-snug text-white/85 lg:mt-6 lg:max-w-[min(26rem,29vw)] xl:text-xl">
+            Yang mengalir di sini halaman asli dari website buatanku. Pilih satu untuk melihat isinya.
+          </p>
+          <div className="pointer-events-auto mt-6 flex flex-wrap gap-3 lg:mt-8">
+            <Link href="/karya" className="button button-accent">
+              Lihat karya
+            </Link>
+            <Link href="#kontak" className="button button-line">
+              Hubungi aku
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-4 lg:mt-14">
+          <ul className="pointer-events-auto text-2xl leading-none sm:text-3xl" onPointerLeave={() => setHeld(false)}>
+            {projects.map((p, i) => (
+              <li key={p.id}>
+                <Link
+                  href={`/karya/${p.id}`}
+                  data-active={i === active}
+                  className="index-link inline-block py-1.5"
+                  onPointerEnter={() => {
+                    setHeld(true)
+                    setActive(i)
+                  }}
+                  onFocus={() => {
+                    setHeld(true)
+                    setActive(i)
+                  }}
+                  onBlur={() => setHeld(false)}
+                >
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {!calm && !flat && (
+            <button
+              type="button"
+              aria-label={playing ? 'Jeda gerakan' : 'Jalankan gerakan'}
+              onClick={() => setPlaying(!playing)}
+              className="pointer-events-auto grid size-12 shrink-0 place-items-center rounded-full bg-[var(--stage)] text-white hover:bg-white hover:text-ink"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
+                <path d={playing ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 5l11 7-11 7z'} />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
