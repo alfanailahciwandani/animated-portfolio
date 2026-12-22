@@ -22,7 +22,7 @@ export type Project = {
   accent: string
   /** Tinggi gambar halaman penuh, lebarnya selalu 1120. */
   pageHeight: number
-  need: { title: Text; text: Text; image: string; alt: Text }
+  need: { text: Text }
   facts: { label: Text; value: Text }[]
   features: { title: Text; text: Text; image: string; alt: Text }[]
 }
@@ -39,10 +39,7 @@ export const projects: Project[] = [
     accent: '#ffb598',
     pageHeight: 8803,
     need: {
-      title: { en: 'For clinics and service businesses', id: 'Untuk klinik dan usaha jasa' },
       text: { en: 'Visitors choose a treatment, a doctor, and a time. Their request is then prepared as a WhatsApp message.', id: 'Pengunjung memilih perawatan, dokter, dan waktu. Permintaan tersebut kemudian disusun menjadi pesan WhatsApp.' },
-      image: 'senara-janji',
-      alt: { en: 'Senara Dental appointment form with day and time options', id: 'Formulir janji temu Senara Dental dengan pilihan hari dan waktu' },
     },
     facts: [
       { label: { en: 'Scope', id: 'Cakupan' }, value: { en: 'Single page', id: 'Satu halaman' } },
@@ -80,10 +77,7 @@ export const projects: Project[] = [
     accent: '#d6e25a',
     pageHeight: 13938,
     need: {
-      title: { en: 'For exporters and product catalogues', id: 'Untuk eksportir dan katalog produk' },
       text: { en: 'Buyers plan their own container and review its space and weight before requesting a quotation.', id: 'Pembeli menyusun muatan kontainer serta meninjau kapasitas ruang dan beratnya sebelum meminta penawaran.' },
-      image: 'niuvara-kontainer',
-      alt: { en: 'Niuvara 3D container loaded with bags, drums, and boxes', id: 'Kontainer 3D Niuvara berisi karung, drum, dan kardus' },
     },
     facts: [
       { label: { en: 'Scope', id: 'Cakupan' }, value: { en: 'Multiple pages, 8 products', id: 'Beberapa halaman, 8 produk' } },
@@ -121,10 +115,7 @@ export const projects: Project[] = [
     accent: '#ffb71f',
     pageHeight: 7813,
     need: {
-      title: { en: 'For corporations', id: 'Untuk perusahaan' },
       text: { en: 'Company information, reports, news, tenders, and careers in one place. News, tenders, and careers can be updated through an admin panel.', id: 'Profil, laporan, berita, tender, dan lowongan tersedia di satu tempat. Berita, tender, dan lowongan dapat diperbarui melalui panel admin.' },
-      image: 'cakrabumi-peta',
-      alt: { en: 'Map of Cakrabumi Jaya assets across Indonesia', id: 'Peta aset Cakrabumi Jaya di seluruh Indonesia' },
     },
     facts: [
       { label: { en: 'Scope', id: 'Cakupan' }, value: { en: '61 pages', id: '61 halaman' } },
@@ -201,8 +192,7 @@ export const ui = {
   contactMe: { en: 'Contact me', id: 'Hubungi saya' },
   pause: { en: 'Pause animation', id: 'Jeda animasi' },
   play: { en: 'Play animation', id: 'Putar animasi' },
-  needs: { en: 'Website services', id: 'Layanan pembuatan website' },
-  view: { en: 'View', id: 'Lihat' },
+  selected: { en: 'Selected projects', id: 'Proyek pilihan' },
   processTitle: { en: 'From consultation to launch', id: 'Dari konsultasi hingga peluncuran' },
   contactTitle: { en: 'Discuss your website', id: 'Diskusikan website Anda' },
   contactText: {

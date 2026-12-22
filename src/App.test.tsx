@@ -17,7 +17,9 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Alfa Nailah Website Developer')
     for (const project of projects) {
-      expect(screen.getByRole('link', { name: project.name }).getAttribute('href')).toBe(`/karya/${project.id}`)
+      const links = screen.getAllByRole('link', { name: new RegExp(project.name) })
+      expect(links).toHaveLength(2)
+      for (const link of links) expect(link.getAttribute('href')).toBe(`/karya/${project.id}`)
     }
   })
 
@@ -42,7 +44,7 @@ describe('App', () => {
   it('semua gambar karya ada di folder public', () => {
     const files = Object.keys(import.meta.glob('/public/karya/*.webp'))
     for (const p of projects) {
-      const names = [`${p.id}-lembar`, `${p.id}-halaman`, `${p.id}-hp`, p.need.image, ...p.features.map((f) => f.image)]
+      const names = [`${p.id}-lembar`, `${p.id}-halaman`, `${p.id}-hp`, ...p.features.map((f) => f.image)]
       for (const name of names) expect(files, name).toContain(`/public/karya/${name}.webp`)
     }
   })
