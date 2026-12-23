@@ -41,10 +41,12 @@ function Box({ project }: { project: Project }) {
         onBlur={() => setOn(false)}
       >
         <span aria-hidden="true" className="box-flood" />
-        <div className="relative p-6 lg:p-7">
-          <p className="box-category font-semibold">{t(project.category)}</p>
-          <h3 className="poster mt-2 whitespace-nowrap text-[2.75rem] lg:text-[2.1rem] xl:text-[2.6rem] 2xl:text-5xl">{project.name}</h3>
-          <p className="box-text mt-3 max-w-sm leading-snug lg:min-h-[6.9em] lg:w-[15.5rem]">{t(project.need.text)}</p>
+        <div className="relative p-6 lg:p-5 xl:p-6">
+          <p className="box-category font-semibold lg:max-xl:min-h-[3em]">{t(project.category)}</p>
+          <h3 className="poster mt-2 text-[2.75rem] lg:min-h-[1.9em] lg:max-w-[4.1em] lg:text-[min(2.35vw,2.4rem)]">{project.name}</h3>
+          <div className="box-more">
+            <p className="box-text max-w-sm pt-3 leading-snug">{t(project.need.text)}</p>
+          </div>
         </div>
         <div aria-hidden="true" className="relative mt-auto h-72 sm:h-96 lg:mt-0 lg:h-auto lg:min-h-0 lg:flex-1">
           <div className="box-page">

@@ -7,7 +7,7 @@ import { Link, useTitle } from '../lib/router'
 export function Work({ project }: { project: Project }) {
   const { t } = useLang()
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-  useTitle(`${project.name}, ${t(ui.works)} ${profile.shortName}`)
+  useTitle(`${project.name}, ${t(ui.works)} ${profile.name}`)
   return (
     <>
       <main tabIndex={-1} className="bg-paper" key={project.id}>
@@ -22,22 +22,24 @@ export function Work({ project }: { project: Project }) {
               </div>
               <div>
                 <p className="max-w-lg text-xl leading-snug text-white/90">{t(project.summary)}</p>
-                <a href={t(project.url)} target="_blank" rel="noreferrer" className="button button-accent mt-6">
-                  {t(ui.visit)}
-                  <span className="sr-only"> {t(ui.newTab)}</span>
-                </a>
+                {project.url && (
+                  <a href={project.url} target="_blank" rel="noreferrer" className="button button-accent mt-6">
+                    {t(ui.visit)}
+                    <span className="sr-only"> {t(ui.newTab)}</span>
+                  </a>
+                )}
               </div>
             </div>
             <div className="mt-12 grid items-end gap-6 lg:mt-20 lg:grid-cols-[1fr_17rem] lg:gap-10">
               <div
                 tabIndex={0}
                 role="region"
-                aria-label={`${t(ui.homepageOf)} ${project.name}`}
+                aria-label={`${t(project.screens ? ui.screensScroll : ui.homepageOf)} ${project.name}`}
                 className="h-[62vw] max-h-[44rem] overflow-y-auto rounded-t-lg bg-white"
               >
                 <img
                   src={`/karya/${project.id}-halaman.webp`}
-                  alt={`${t(ui.fullPage)} ${project.name}`}
+                  alt={`${t(project.screens ? ui.screensOf : ui.fullPage)} ${project.name}`}
                   width={1120}
                   height={project.pageHeight}
                   className="h-auto w-full"

@@ -1,9 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { Contact } from './components/Contact'
 import { profile, projects } from './content'
-import { LangProvider } from './lib/lang'
 
 beforeEach(() => {
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
@@ -15,7 +13,7 @@ afterEach(cleanup)
 describe('App', () => {
   it('menampilkan judul utama dan tautan ke semua karya', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Alfa Nailah Website Developer')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Nara Sekar Website Developer')
     for (const project of projects) {
       const links = screen.getAllByRole('link', { name: new RegExp(project.name) })
       expect(links).toHaveLength(2)
@@ -33,11 +31,11 @@ describe('App', () => {
     expect(document.title).toContain('Niuvara')
   })
 
-  it.each(projects)('halaman $name membuka websitenya di tab baru', (project) => {
+  it.each(projects.filter((p) => p.url))('halaman $name membuka websitenya di tab baru', (project) => {
     window.history.replaceState(null, '', `/karya/${project.id}`)
     render(<App />)
     const link = screen.getByRole('link', { name: /Kunjungi website/ })
-    expect(link.getAttribute('href')).toBe(project.url.id)
+    expect(link.getAttribute('href')).toBe(project.url)
     expect(link.getAttribute('target')).toBe('_blank')
   })
 
@@ -55,17 +53,21 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'Lihat portofolio' }).getAttribute('href')).toBe('/karya')
   })
 
-  it('tombol email memakai alamat dari content', () => {
-    render(<App />)
-    expect(screen.getByRole('link', { name: 'Kirim email' }).getAttribute('href')).toBe(`mailto:${profile.email}`)
+  it('website yang belum bisa dibuka umum tidak punya tombol kunjungi', () => {
+    for (const project of projects.filter((p) => !p.url)) {
+      window.history.replaceState(null, '', `/karya/${project.id}`)
+      render(<App />)
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(project.name)
+      expect(screen.queryByRole('link', { name: /Kunjungi website/ })).toBeNull()
+      cleanup()
+    }
   })
 
-  it('hanya menampilkan tombol WhatsApp kalau nomornya diisi', () => {
-    render(<Contact whatsapp="" />, { wrapper: LangProvider })
-    expect(screen.queryByRole('link', { name: 'Hubungi via WhatsApp' })).toBeNull()
-    cleanup()
-    render(<Contact whatsapp="6280000000000" />, { wrapper: LangProvider })
-    expect(screen.getByRole('link', { name: 'Hubungi via WhatsApp' }).getAttribute('href')).toBe('https://wa.me/6280000000000')
+  it('kontak hanya lewat WhatsApp', () => {
+    const { container } = render(<App />)
+    expect(screen.getByRole('link', { name: /Hubungi via WhatsApp/ }).getAttribute('href')).toBe(`https://wa.me/${profile.whatsapp}`)
+    expect(screen.getByText('+62 812-1660-7839')).toBeTruthy()
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
   it('mengganti bahasa dan mengingat pilihannya', () => {

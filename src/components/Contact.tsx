@@ -1,23 +1,14 @@
-import { useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { profile, ui } from '../content'
 import { useLang } from '../lib/lang'
 
 const mono = { stage: '#000', accent: '#fff' }
 
-export function Contact({ whatsapp = profile.whatsapp, theme = mono }: { whatsapp?: string; theme?: { stage: string; accent: string } }) {
+/** 6281234567890 menjadi +62 812-3456-7890. */
+const readable = (number: string) => number.replace(/^62(\d{3})(\d{4})(\d+)$/, '+62 $1-$2-$3')
+
+export function Contact({ theme = mono }: { theme?: { stage: string; accent: string } }) {
   const { t } = useLang()
-  const [copied, setCopied] = useState(false)
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2500)
-    } catch {
-      // Alamatnya tetap terlihat dan bisa disalin sendiri.
-    }
-  }
-
   return (
     <footer id="kontak" className="stage relative" style={{ '--stage': theme.stage, '--accent': theme.accent } as CSSProperties}>
       <div className="mx-auto max-w-[88rem] px-5 pb-8 pt-20 sm:px-10 lg:pt-32">
@@ -25,20 +16,13 @@ export function Contact({ whatsapp = profile.whatsapp, theme = mono }: { whatsap
         <p className="mt-6 max-w-md text-lg text-white/85">
           {t(ui.contactText)}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {whatsapp && (
-            <a className="button button-accent" href={`https://wa.me/${whatsapp}`}>
-              {t(ui.whatsapp)}
-            </a>
-          )}
-          <a className={`button ${whatsapp ? 'button-line' : 'button-accent'}`} href={`mailto:${profile.email}`}>
-            {t(ui.email)}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a className="button button-accent" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
+            {t(ui.whatsapp)}
+            <span className="sr-only"> {t(ui.newTab)}</span>
           </a>
-          <button type="button" className="button button-line" onClick={copy}>
-            <span aria-live="polite">{t(copied ? ui.copied : ui.copy)}</span>
-          </button>
+          <p className="select-all text-lg font-semibold">{readable(profile.whatsapp)}</p>
         </div>
-        <p className="mt-6 select-all break-all text-white/85">{profile.email}</p>
         <p className="mt-20 text-sm text-white/70">
           © {new Date().getFullYear()} {profile.name}. {t(ui.concept)}
         </p>

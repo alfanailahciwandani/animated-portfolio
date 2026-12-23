@@ -9,6 +9,9 @@ const FLOOR = 7
 const ARC = (Math.PI / 2) * RADIUS
 const LENGTH = WALL + ARC + FLOOR
 const SEGMENTS = 120
+const STEP = WIDTH + GAP
+/** Jumlah lembaran yang muat di layar. Sisanya masuk saat rak bergeser. */
+const SHOWN = 3
 const REPEAT = WIDTH * (4096 / 768)
 
 const vertex = `#version 300 es
@@ -28,7 +31,7 @@ void main() {
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv; in float along; in float light;
-uniform sampler2D page; uniform float focus, reveal, tint; uniform vec3 stage;
+uniform sampler2D page; uniform float focus, reveal, tint, fade; uniform vec3 stage;
 out vec4 color;
 void main() {
   vec3 c = texture(page, uv).rgb * light;
@@ -36,6 +39,7 @@ void main() {
   c = mix(mix(stage, c, .42), c, focus);
   float a = smoothstep(0., .16, along) * (1. - smoothstep(.8, 1., along));
   a *= 1. - smoothstep(reveal - .12, reveal, along);
+  a *= fade;
   color = vec4(c * a, a);
 }`
 
@@ -81,7 +85,8 @@ function camera(aspect: number) {
 }
 
 export type Sheets = {
-  setActive(index: number): void
+  /** `follow` menggeser rak supaya lembaran ini terlihat. */
+  setActive(index: number, follow?: boolean): void
   /** Lembaran yang tampil berwarna, atau -1 kalau semuanya hitam putih. */
   setColored(index: number): void
   setPlaying(playing: boolean): void
@@ -104,7 +109,7 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
   const uniform = (name: string) => gl.getUniformLocation(program, name)
-  const u = Object.fromEntries(['view', 'shift', 'lift', 'time', 'slide', 'calm', 'focus', 'reveal', 'stage', 'tint'].map((n) => [n, uniform(n)]))
+  const u = Object.fromEntries(['view', 'shift', 'lift', 'time', 'slide', 'calm', 'focus', 'reveal', 'stage', 'tint', 'fade'].map((n) => [n, uniform(n)]))
 
   const data: number[] = []
   for (let i = 0; i <= SEGMENTS; i++) {
@@ -128,7 +133,7 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
   const sheets = items.map((item, i) => ({
     texture: null as WebGLTexture | null,
     stage: [1, 3, 5].map((k) => parseInt(item.stage.slice(k, k + 2), 16) / 255),
-    shift: (i - (items.length - 1) / 2) * (WIDTH + GAP),
+    shift: (i - (SHOWN - 1) / 2) * STEP,
     focus: i === 0 ? 1 : 0,
     reveal: 0,
     tint: 0,
@@ -138,6 +143,8 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
 
   let active = 0
   let colored = -1
+  let pan = 0
+  let panGoal = 0
   let playing = true
   let visible = true
   let gone = false
@@ -156,7 +163,8 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
     const moved = window.scrollY - scroll
     scroll = window.scrollY
     if (playing && !calm) time += dt
-    let settling = false
+    pan += (panGoal - pan) * (calm ? 1 : 1 - Math.exp(-dt * 3))
+    let settling = Math.abs(panGoal - pan) > 0.002
 
     gl!.viewport(0, 0, canvas.width, canvas.height)
     gl!.clearColor(0, 0, 0, 0)
@@ -177,7 +185,9 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
       if (Math.abs(goal - sheet.focus) > 0.002 || Math.abs(tint - sheet.tint) > 0.002 || sheet.reveal < 1.2) settling = true
       if (!calm) sheet.slide += (playing ? dt * sheet.speed : 0) + moved * 0.003
       gl!.bindTexture(gl!.TEXTURE_2D, sheet.texture)
-      gl!.uniform1f(u.shift, sheet.shift)
+      gl!.uniform1f(u.shift, sheet.shift - pan)
+      // Lembaran yang keluar di kiri memudar supaya tidak menimpa judul.
+      gl!.uniform1f(u.fade, Math.min(1, Math.max(0, 1 + (sheet.shift - pan + STEP) / (STEP * 0.6))))
       gl!.uniform1f(u.slide, sheet.slide)
       gl!.uniform1f(u.lift, sheet.focus * 0.32)
       gl!.uniform1f(u.focus, sheet.focus)
@@ -238,8 +248,9 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
   }
 
   return {
-    setActive(index) {
+    setActive(index, follow = true) {
       active = index
+      if (follow) panGoal = Math.min(Math.max(index - 1, 0), Math.max(items.length - SHOWN, 0)) * STEP
       request()
     },
     setColored(index) {
@@ -252,10 +263,11 @@ export function createSheets(canvas: HTMLCanvasElement, items: { image: string; 
     },
     pick(px, py) {
       return sheets.findIndex((sheet) => {
+        if (sheet.shift - pan < -1.4 * STEP) return false
         for (let i = 10; i < 90; i++) {
           const p = pathAt((i / 100) * LENGTH)
-          const [ax, ay] = project(sheet.shift - WIDTH / 2, p.y, p.z)
-          const [bx, by] = project(sheet.shift + WIDTH / 2, p.y, p.z)
+          const [ax, ay] = project(sheet.shift - pan - WIDTH / 2, p.y, p.z)
+          const [bx, by] = project(sheet.shift - pan + WIDTH / 2, p.y, p.z)
           const t = (px - ax) / (bx - ax)
           if (t >= 0 && t <= 1 && Math.abs(ay + (by - ay) * t - py) < 0.03) return true
         }

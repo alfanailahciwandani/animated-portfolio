@@ -19,7 +19,7 @@ export function Header() {
     <header className="absolute inset-x-0 top-0 z-20 text-white">
       <nav aria-label={t(ui.mainMenu)} className="menu mx-auto flex max-w-[88rem] flex-wrap items-center justify-between px-5 py-4 sm:px-10 sm:py-6">
         <Link href="/" className="text-lg font-bold [font-stretch:112%]">
-          {profile.shortName}
+          {profile.name}
         </Link>
         <div className="flex items-center gap-4 sm:gap-8">
         <ul className="order-last flex gap-4 font-medium max-sm:hidden sm:order-none sm:gap-8">

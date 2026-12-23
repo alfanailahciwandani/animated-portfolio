@@ -11,6 +11,8 @@ export function Hero() {
   const { t } = useLang()
   const canvas = useRef<HTMLCanvasElement>(null)
   const sheets = useRef<Sheets | null>(null)
+  // Saat kursor di atas lembaran, rak diam supaya lembarannya tidak lari dari kursor.
+  const still = useRef(false)
   const calm = useReducedMotion() === true
   const [active, setActive] = useState(0)
   const [held, setHeld] = useState(false)
@@ -25,7 +27,7 @@ export function Hero() {
     return () => made?.destroy()
   }, [calm])
 
-  useEffect(() => sheets.current?.setActive(active), [active, calm])
+  useEffect(() => sheets.current?.setActive(active, !still.current), [active, calm])
   useEffect(() => sheets.current?.setColored(held ? active : -1), [held, active, calm])
   useEffect(() => sheets.current?.setPlaying(playing), [playing, calm])
 
@@ -45,6 +47,7 @@ export function Hero() {
     const index = hit(event)
     canvas.current!.style.cursor = index < 0 ? '' : 'pointer'
     setHeld(index >= 0)
+    still.current = index >= 0
     if (index >= 0) setActive(index)
   }
 
@@ -54,9 +57,9 @@ export function Hero() {
       style={{ '--stage': '#000', '--accent': '#fff' } as CSSProperties}
     >
       {flat ? (
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[45%] flex justify-end gap-4 overflow-hidden px-5 lg:left-1/2 lg:top-0">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[45%] flex gap-4 overflow-hidden px-5 lg:left-1/2 lg:top-0">
           {projects.map((p) => (
-            <img key={p.id} src={`/karya/${p.id}-lembar.webp`} alt="" className="w-1/3 self-start grayscale" />
+            <img key={p.id} src={`/karya/${p.id}-lembar.webp`} alt="" className="w-1/3 shrink-0 self-start grayscale" />
           ))}
         </div>
       ) : (
@@ -65,7 +68,10 @@ export function Hero() {
           aria-hidden="true"
           className="sheets absolute inset-x-0 bottom-0 top-[25rem] -z-10 h-[calc(100%-25rem)] w-full lg:top-0 lg:h-full"
           onPointerMove={move}
-          onPointerLeave={() => setHeld(false)}
+          onPointerLeave={() => {
+            still.current = false
+            setHeld(false)
+          }}
           onClick={(event) => {
             const index = hit(event)
             if (index >= 0) navigate(`/karya/${projects[index].id}`)
@@ -76,7 +82,7 @@ export function Hero() {
       <div className="pointer-events-none mx-auto flex w-full max-w-[88rem] flex-1 flex-col px-5 pb-6 pt-32 sm:px-10 sm:pt-28 sm:pb-10 lg:justify-end lg:pt-28">
         <div className="lg:max-w-[34rem]">
           <h1 className="poster text-[clamp(2.7rem,min(11.5vw,10svh),5.6rem)] lg:text-[min(4.6vw,5.25rem,12svh)]">
-            <span className="block">{profile.shortName}</span> <span className="block">{t(ui.role)}</span>
+            <span className="block">{profile.name}</span> <span className="block">{t(ui.role)}</span>
           </h1>
           <p className="mt-4 max-w-[26rem] text-lg leading-snug text-white/85 lg:mt-6 lg:max-w-[min(26rem,29vw)] xl:text-xl">
             {t(ui.intro)}

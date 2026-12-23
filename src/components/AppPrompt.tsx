@@ -93,7 +93,7 @@ export function AppPrompt() {
       await navigator.serviceWorker.register('/sw.js')
       const registration = await navigator.serviceWorker.ready
       await registration.showNotification(t(ui.doneTitle), {
-        body: `${profile.shortName}: ${t(ui.sample)}`,
+        body: `${profile.name}: ${t(ui.sample)}`,
         icon: '/icon-192.png',
       })
       setView('done')
@@ -150,7 +150,7 @@ export function AppPrompt() {
               <div className="mt-4 flex items-center gap-4 rounded-3xl border border-white/70 bg-white/55 p-4">
                 <img src="/icon-192.png" alt="" className="size-14 rounded-2xl" />
                 <div className="min-w-0">
-                  <p className="font-semibold">Alfa Nailah</p>
+                  <p className="font-semibold">{profile.name}</p>
                   <p className="truncate text-sm text-muted">{window.location.host}</p>
                 </div>
               </div>

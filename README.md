@@ -1,6 +1,6 @@
 # Animated Portfolio
 
-Portofolio Alfa Nailah: beranda dengan lembaran website 3D (WebGL2), halaman `/karya`, dan detail tiap karya.
+Portofolio Nara Sekar: beranda dengan lembaran website 3D (WebGL2), halaman `/karya`, dan detail tiap karya.
 Vite, React, TypeScript, Tailwind, dan Motion.
 
 ## Jalankan
@@ -16,14 +16,16 @@ Vite, React, TypeScript, Tailwind, dan Motion.
 
 ## Ubah isi
 
-Semua teks, email, nomor WhatsApp, dan daftar karya ada di `src/content.ts`, masing-masing dalam bahasa Inggris (`en`) dan Indonesia (`id`). Bahasa awal mengikuti browser pengunjung, dan bisa dipaksa lewat alamat, misalnya `/?lang=en`.
+Semua teks, nomor WhatsApp, dan daftar karya ada di `src/content.ts`, masing-masing dalam bahasa Inggris (`en`) dan Indonesia (`id`). Bahasa awal mengikuti browser pengunjung, dan bisa dipaksa lewat alamat, misalnya `/?lang=en`.
 
 Untuk menambah karya, tambah satu objek di `projects`, lalu simpan gambarnya di `public/karya/`:
 
 - `<id>-lembar.webp`, 768 x 4096, untuk lembaran 3D di beranda
-- `<id>-halaman.webp`, lebar 1120, halaman depan dari atas sampai bawah (tingginya diisi di `pageHeight`)
+- `<id>-halaman.webp`, lebar 1120, halaman depan dari atas sampai bawah (tingginya diisi di `pageHeight`). Untuk website satu layar, susun beberapa tampilannya ke bawah dan isi `screens: true`
 - `<id>-hp.webp`, 660 x 1428, tampilan HP
 - satu gambar 1600 x 1000 untuk tiap fitur
+
+Semua gambar diambil dari versi bahasa Inggris.
 
 ## Alur
 

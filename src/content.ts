@@ -1,10 +1,8 @@
 // Semua teks dan data website ada di sini, dalam bahasa Inggris (en) dan Indonesia (id).
 export const profile = {
-  name: 'Alfa Nailah Ciwandani',
-  shortName: 'Alfa Nailah',
-  email: 'alfanailahciwandani@gmail.com',
-  // Isi dengan format 628xxxxxxxxxx untuk memunculkan tombol WhatsApp.
-  whatsapp: '',
+  name: 'Nara Sekar',
+  // Format internasional tanpa tanda plus.
+  whatsapp: '6281216607839',
 }
 
 export type Lang = 'en' | 'id'
@@ -14,7 +12,8 @@ export type Project = {
   id: string
   name: string
   category: Text
-  url: Text
+  /** Alamat versi Inggris. Kosongkan kalau websitenya belum bisa dibuka umum. */
+  url?: string
   summary: Text
   /** Warna panggung: gelap, supaya teks putih terbaca. */
   stage: string
@@ -22,6 +21,8 @@ export type Project = {
   accent: string
   /** Tinggi gambar halaman penuh, lebarnya selalu 1120. */
   pageHeight: number
+  /** Website satu layar: gambar halamannya berupa beberapa tampilan yang disusun ke bawah. */
+  screens?: true
   need: { text: Text }
   facts: { label: Text; value: Text }[]
   features: { title: Text; text: Text; image: string; alt: Text }[]
@@ -33,17 +34,17 @@ export const projects: Project[] = [
     id: 'senara',
     name: 'Senara Dental',
     category: { en: 'Dental clinic', id: 'Klinik gigi' },
-    url: { en: 'https://senara-dental.pages.dev', id: 'https://senara-dental.pages.dev' },
+    url: 'https://senara-dental.pages.dev',
     summary: { en: 'A dental clinic website that reassures patients from the first screen, then helps them choose an appointment.', id: 'Website klinik gigi yang memberikan rasa tenang sejak layar pertama, kemudian membantu pasien memilih jadwal kunjungan.' },
     stage: '#0b3d3e',
     accent: '#ffb598',
-    pageHeight: 8803,
+    pageHeight: 8782,
     need: {
       text: { en: 'Visitors choose a treatment, a doctor, and a time. Their request is then prepared as a WhatsApp message.', id: 'Pengunjung memilih perawatan, dokter, dan waktu. Permintaan tersebut kemudian disusun menjadi pesan WhatsApp.' },
     },
     facts: [
       { label: { en: 'Scope', id: 'Cakupan' }, value: { en: 'Single page', id: 'Satu halaman' } },
-      { label: { en: 'Language', id: 'Bahasa' }, value: { en: 'Indonesian', id: 'Indonesia' } },
+      { label: { en: 'Language', id: 'Bahasa' }, value: { en: 'English and Indonesian', id: 'Inggris dan Indonesia' } },
       { label: { en: 'Built with', id: 'Teknologi' }, value: { en: 'Next.js, Three.js', id: 'Next.js, Three.js' } },
     ],
     features: [
@@ -68,14 +69,91 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'maison',
+    name: 'Maison Aurelle',
+    category: { en: 'Online boutique', id: 'Butik online' },
+    summary: { en: 'An online boutique for evening dresses. Curtains open onto a single rack, and each dress turns to face the visitor.', id: 'Butik online untuk gaun malam. Tirai terbuka menampilkan satu rak, dan setiap gaun berputar menghadap pengunjung.' },
+    stage: '#66502f',
+    accent: '#f3dfb6',
+    pageHeight: 4200,
+    screens: true,
+    need: {
+      text: { en: 'Shoppers browse the rack, view each dress on a model, choose a size, and review their bag without leaving the page.', id: 'Pembeli melihat isi rak, meninjau gaun pada model, memilih ukuran, dan memeriksa tas belanja tanpa berpindah halaman.' },
+    },
+    facts: [
+      { label: { en: 'Scope', id: 'Cakupan' }, value: { en: 'Single page, 12 dresses', id: 'Satu halaman, 12 gaun' } },
+      { label: { en: 'Language', id: 'Bahasa' }, value: { en: 'English', id: 'Inggris' } },
+      { label: { en: 'Built with', id: 'Teknologi' }, value: { en: 'Next.js, Motion, Blender', id: 'Next.js, Motion, Blender' } },
+    ],
+    features: [
+      {
+        title: { en: 'A rack that responds', id: 'Rak yang interaktif' },
+        text: { en: 'Each dress hangs sideways, as it would in a boutique, and turns to the front when the cursor reaches it.', id: 'Setiap gaun tergantung menyamping seperti di butik, kemudian berputar ke depan saat kursor menghampirinya.' },
+        image: 'maison-rak',
+        alt: { en: 'Dress rack with a yellow and blue dress turned to the front', id: 'Rak gaun dengan gaun kuning biru yang menghadap ke depan' },
+      },
+      {
+        title: { en: 'On a model or on a hanger', id: 'Pada model atau gantungan' },
+        text: { en: 'The detail view presents the dress, price, sizes, size guide, and materials together.', id: 'Tampilan detail memuat gaun, harga, pilihan ukuran, panduan ukuran, dan bahan sekaligus.' },
+        image: 'maison-detail',
+        alt: { en: 'Detail view of a midnight blue gown worn by a model', id: 'Tampilan detail gaun biru malam yang dikenakan model' },
+      },
+      {
+        title: { en: 'A clear shopping bag', id: 'Tas belanja yang ringkas' },
+        text: { en: 'Selected dresses, sizes, and the subtotal stay in view. Checkout is simulated and takes no payment.', id: 'Gaun pilihan, ukuran, dan subtotal terlihat jelas. Proses pembayaran hanya simulasi tanpa transaksi.' },
+        image: 'maison-tas',
+        alt: { en: 'Shopping bag with three dresses and a subtotal', id: 'Tas belanja berisi tiga gaun beserta subtotal' },
+      },
+    ],
+  },
+  {
+    id: 'posy',
+    name: 'Posy and Quill',
+    category: { en: 'Flower shop', id: 'Toko bunga' },
+    url: 'https://posy-and-quill.vercel.app',
+    summary: { en: 'An illustrated flower shop where visitors arrange a bouquet by hand, wrap it, and add a letter.', id: 'Toko bunga berilustrasi tempat pengunjung merangkai buket sendiri, membungkusnya, dan menyertakan surat.' },
+    stage: '#263a59',
+    accent: '#ffc7d6',
+    pageHeight: 3500,
+    screens: true,
+    need: {
+      text: { en: 'Visitors pick from twenty baskets, wrap the bouquet in brown paper, write a letter, and save the result as an image.', id: 'Pengunjung memilih dari dua puluh keranjang, membungkus buket, menulis surat, dan menyimpan hasilnya sebagai gambar.' },
+    },
+    facts: [
+      { label: { en: 'Scope', id: 'Cakupan' }, value: { en: 'Single page, 20 flower baskets', id: 'Satu halaman, 20 keranjang bunga' } },
+      { label: { en: 'Language', id: 'Bahasa' }, value: { en: 'English', id: 'Inggris' } },
+      { label: { en: 'Built with', id: 'Teknologi' }, value: { en: 'JavaScript, Canvas', id: 'JavaScript, Canvas' } },
+    ],
+    features: [
+      {
+        title: { en: 'Arranged by hand', id: 'Dirangkai sendiri' },
+        text: { en: 'Flowers are dragged from their baskets, then moved, turned, and resized until the bouquet feels right.', id: 'Bunga ditarik dari keranjang, kemudian digeser, diputar, dan diatur ukurannya hingga buket terasa pas.' },
+        image: 'posy-rangkai',
+        alt: { en: 'A bouquet in progress between shelves of flower baskets', id: 'Buket yang sedang dirangkai di antara rak keranjang bunga' },
+      },
+      {
+        title: { en: 'A handwritten letter', id: 'Surat bertulisan tangan' },
+        text: { en: 'The message appears on the card as it is typed, with a choice of handwriting, ink, and a song.', id: 'Pesan langsung tampil pada kartu saat diketik, dengan pilihan tulisan tangan, warna tinta, dan lagu.' },
+        image: 'posy-surat',
+        alt: { en: 'Letter form beside a wrapped bouquet with a card', id: 'Formulir surat di samping buket terbungkus dengan kartu' },
+      },
+      {
+        title: { en: 'Ready to share', id: 'Siap dibagikan' },
+        text: { en: 'The finished bouquet can be saved as a PNG or JPG, with four backgrounds to choose from.', id: 'Buket yang sudah jadi dapat disimpan sebagai PNG atau JPG dengan empat pilihan latar.' },
+        image: 'posy-simpan',
+        alt: { en: 'Finished bouquet with background and save options', id: 'Buket yang sudah jadi dengan pilihan latar dan tombol simpan' },
+      },
+    ],
+  },
+  {
     id: 'niuvara',
     name: 'Niuvara',
     category: { en: 'Coconut export', id: 'Ekspor kelapa' },
-    url: { en: 'https://niuvara.pages.dev', id: 'https://niuvara.pages.dev/id' },
+    url: 'https://niuvara.vercel.app',
     summary: { en: 'A coconut exporter website for international buyers, with an interactive product story, a container planner, and shipping routes.', id: 'Website eksportir kelapa untuk pembeli internasional, dilengkapi pengenalan produk interaktif, perencana kontainer, dan rute pengiriman.' },
     stage: '#55290f',
     accent: '#d6e25a',
-    pageHeight: 13938,
+    pageHeight: 13581,
     need: {
       text: { en: 'Buyers plan their own container and review its space and weight before requesting a quotation.', id: 'Pembeli menyusun muatan kontainer serta meninjau kapasitas ruang dan beratnya sebelum meminta penawaran.' },
     },
@@ -109,11 +187,11 @@ export const projects: Project[] = [
     id: 'cakrabumi',
     name: 'Cakrabumi Jaya',
     category: { en: 'Company profile', id: 'Profil perusahaan' },
-    url: { en: 'https://cakrabumi-jaya.vercel.app', id: 'https://cakrabumi-jaya.vercel.app/id' },
+    url: 'https://cakrabumi-jaya.vercel.app',
     summary: { en: 'An energy company profile with investor data, an asset map, news, tenders, and career opportunities.', id: 'Profil perusahaan energi yang memuat data investor, peta aset, berita, tender, dan lowongan kerja.' },
     stage: '#3a1140',
     accent: '#ffb71f',
-    pageHeight: 7813,
+    pageHeight: 7760,
     need: {
       text: { en: 'Company information, reports, news, tenders, and careers in one place. News, tenders, and careers can be updated through an admin panel.', id: 'Profil, laporan, berita, tender, dan lowongan tersedia di satu tempat. Berita, tender, dan lowongan dapat diperbarui melalui panel admin.' },
     },
@@ -185,8 +263,8 @@ export const ui = {
   language: { en: 'Language', id: 'Bahasa' },
   role: { en: 'Website Developer', id: 'Website Developer' },
   intro: {
-    en: 'I design and develop company profiles, product catalogues, and appointment websites, from the initial concept to launch.',
-    id: 'Saya merancang dan mengembangkan website profil perusahaan, katalog produk, dan janji temu, dari konsep awal hingga peluncuran.',
+    en: 'I design and develop company profiles, online shops, product catalogues, and appointment websites, from the initial concept to launch.',
+    id: 'Saya merancang dan mengembangkan website profil perusahaan, toko online, katalog produk, dan janji temu, dari konsep awal hingga peluncuran.',
   },
   seeWorks: { en: 'View portfolio', id: 'Lihat portofolio' },
   contactMe: { en: 'Contact me', id: 'Hubungi saya' },
@@ -200,21 +278,20 @@ export const ui = {
     id: 'Silakan sampaikan gambaran usaha Anda beserta contoh website yang Anda sukai. Konsultasi awal tidak dipungut biaya dan tidak mengikat.',
   },
   whatsapp: { en: 'Chat on WhatsApp', id: 'Hubungi via WhatsApp' },
-  email: { en: 'Send an email', id: 'Kirim email' },
-  copy: { en: 'Copy email address', id: 'Salin alamat email' },
-  copied: { en: 'Address copied', id: 'Alamat tersalin' },
   concept: {
     en: 'The websites in this portfolio are concept projects with fictional companies and data.',
     id: 'Website dalam portofolio ini merupakan proyek konsep dengan perusahaan dan data fiktif.',
   },
   worksText: {
-    en: 'A selection of websites designed and developed from the ground up. All three are concept projects for fictional companies, and each one is live and ready to explore.',
-    id: 'Kumpulan website yang dirancang dan dikembangkan dari awal. Ketiganya merupakan proyek konsep untuk perusahaan fiktif, dan seluruhnya dapat diakses secara langsung.',
+    en: 'A selection of websites designed and developed from the ground up. All of them are concept projects for fictional companies.',
+    id: 'Kumpulan website yang dirancang dan dikembangkan dari awal. Seluruhnya merupakan proyek konsep untuk perusahaan fiktif.',
   },
   visit: { en: 'Visit website', id: 'Kunjungi website' },
   newTab: { en: '(new tab)', id: '(tab baru)' },
   homepageOf: { en: 'Homepage, scrollable:', id: 'Halaman depan, dapat digulir:' },
   fullPage: { en: 'Full homepage of', id: 'Halaman depan lengkap' },
+  screensScroll: { en: 'Screens, scrollable:', id: 'Rangkaian tampilan, dapat digulir:' },
+  screensOf: { en: 'Screens from', id: 'Rangkaian tampilan' },
   onPhone: { en: 'Mobile view of', id: 'Tampilan seluler' },
   conceptOne: {
     en: 'Concept project. The company, people, and data are fictional.',

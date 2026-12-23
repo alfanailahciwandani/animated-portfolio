@@ -8,7 +8,7 @@ import { useTitle } from '../lib/router'
 
 export function Home() {
   const { t } = useLang()
-  useTitle(`${profile.shortName}, ${t(ui.role)}`)
+  useTitle(`${profile.name}, ${t(ui.role)}`)
   return (
     <>
       <main tabIndex={-1}>
