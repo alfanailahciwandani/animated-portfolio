@@ -34,7 +34,7 @@ export const projects: Project[] = [
     id: 'senara',
     name: 'Senara Dental',
     category: { en: 'Dental clinic', id: 'Klinik gigi' },
-    url: 'https://senara-dental.pages.dev',
+    url: 'https://senara-dental.vercel.app',
     summary: { en: 'A dental clinic website that reassures patients from the first screen, then helps them choose an appointment.', id: 'Website klinik gigi yang memberikan rasa tenang sejak layar pertama, kemudian membantu pasien memilih jadwal kunjungan.' },
     stage: '#0b3d3e',
     accent: '#ffb598',
