@@ -22,12 +22,10 @@ export function Work({ project }: { project: Project }) {
               </div>
               <div>
                 <p className="max-w-lg text-xl leading-snug text-white/90">{t(project.summary)}</p>
-                {project.url && (
-                  <a href={project.url} target="_blank" rel="noreferrer" className="button button-accent mt-6">
-                    {t(ui.visit)}
-                    <span className="sr-only"> {t(ui.newTab)}</span>
-                  </a>
-                )}
+                <a href={project.url} target="_blank" rel="noreferrer" className="button button-accent mt-6">
+                  {t(ui.visit)}
+                  <span className="sr-only"> {t(ui.newTab)}</span>
+                </a>
               </div>
             </div>
             <div className="mt-12 grid items-end gap-6 lg:mt-20 lg:grid-cols-[1fr_17rem] lg:gap-10">

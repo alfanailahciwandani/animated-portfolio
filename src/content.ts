@@ -12,8 +12,8 @@ export type Project = {
   id: string
   name: string
   category: Text
-  /** Alamat versi Inggris. Kosongkan kalau websitenya belum bisa dibuka umum. */
-  url?: string
+  /** Alamat versi Inggris. */
+  url: string
   summary: Text
   /** Warna panggung: gelap, supaya teks putih terbaca. */
   stage: string
@@ -72,6 +72,7 @@ export const projects: Project[] = [
     id: 'maison',
     name: 'Maison Aurelle',
     category: { en: 'Online boutique', id: 'Butik online' },
+    url: 'https://maison-aurelle-seven.vercel.app',
     summary: { en: 'An online boutique for evening dresses. Curtains open onto a single rack, and each dress turns to face the visitor.', id: 'Butik online untuk gaun malam. Tirai terbuka menampilkan satu rak, dan setiap gaun berputar menghadap pengunjung.' },
     stage: '#66502f',
     accent: '#f3dfb6',

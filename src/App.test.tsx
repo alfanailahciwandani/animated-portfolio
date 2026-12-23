@@ -31,7 +31,7 @@ describe('App', () => {
     expect(document.title).toContain('Niuvara')
   })
 
-  it.each(projects.filter((p) => p.url))('halaman $name membuka websitenya di tab baru', (project) => {
+  it.each(projects)('halaman $name membuka websitenya di tab baru', (project) => {
     window.history.replaceState(null, '', `/karya/${project.id}`)
     render(<App />)
     const link = screen.getByRole('link', { name: /Kunjungi website/ })
@@ -51,16 +51,6 @@ describe('App', () => {
     window.history.replaceState(null, '', '/karya/tidak-ada')
     render(<App />)
     expect(screen.getByRole('link', { name: 'Lihat portofolio' }).getAttribute('href')).toBe('/karya')
-  })
-
-  it('website yang belum bisa dibuka umum tidak punya tombol kunjungi', () => {
-    for (const project of projects.filter((p) => !p.url)) {
-      window.history.replaceState(null, '', `/karya/${project.id}`)
-      render(<App />)
-      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(project.name)
-      expect(screen.queryByRole('link', { name: /Kunjungi website/ })).toBeNull()
-      cleanup()
-    }
   })
 
   it('kontak hanya lewat WhatsApp', () => {
