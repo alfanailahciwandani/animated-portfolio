@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppPrompt } from './components/AppPrompt'
+import { LangProvider } from './lib/lang'
 
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => {
@@ -16,7 +17,7 @@ const wait = () => act(() => void vi.advanceTimersByTime(3000))
 describe('AppPrompt', () => {
   it('menampilkan langkah pasang di iPhone', async () => {
     asIphone()
-    render(<AppPrompt />)
+    render(<AppPrompt />, { wrapper: LangProvider })
     wait()
     await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Install' })))
     vi.useRealTimers()
@@ -25,17 +26,17 @@ describe('AppPrompt', () => {
 
   it('tidak muncul lagi setelah ditutup', () => {
     asIphone()
-    render(<AppPrompt />)
+    render(<AppPrompt />, { wrapper: LangProvider })
     wait()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     cleanup()
-    render(<AppPrompt />)
+    render(<AppPrompt />, { wrapper: LangProvider })
     wait()
     expect(screen.queryByRole('button', { name: 'Install' })).toBeNull()
   })
 
   it('diam di browser yang tidak bisa memasang', () => {
-    render(<AppPrompt />)
+    render(<AppPrompt />, { wrapper: LangProvider })
     wait()
     expect(screen.queryByRole('button', { name: 'Install' })).toBeNull()
   })

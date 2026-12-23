@@ -2,7 +2,7 @@
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {}
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Alfa Nailah', {
+    self.registration.showNotification(data.title || 'Nara Sekar', {
       body: data.body || '',
       icon: '/icon-192.png',
     }),
